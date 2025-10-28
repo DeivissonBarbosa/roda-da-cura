@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roda da Cura - Acolhimento e Recursos de Saúde</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --lava: #ff5500;
+            --roxa-profunda: #4a0d6d;
+            --girassol: #ffcc00;
+            --fundo: #1a1a1a;
+            --card: rgba(30, 30, 40, 0.8);
+            --texto: #f0f0f0;
+            --borda-suave: rgba(255, 85, 0, 0.2);
+            --dourado: #E8A838;
+            --mel: #F4D35E;
+            --verde-floresta: #2D5016;
+            --verde-oliva: #6B8E23;
+        }
+
+        [data-theme="light"] {
+            --fundo: #fffbe9;
+            --card: #fff;
+            --texto: #2a2a2a;
+            --borda-suave: rgba(255, 204, 0, 0.2);
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: linear-gradient(135deg, var(--fundo) 0%, #0d0d1a 100%);
+            color: var(--texto);
+            line-height: 1.7;
+            overflow-x: hidden;
+            transition: background 0.4s, color 0.4s;
+        }
+
+        /* Background com logo sutil */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(232, 168, 56, 0.08) 0%, transparent 100%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Header/Navegação */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(26, 26, 26, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            text-decoration: none;
+            color: var(--dourado);
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            font-size: 1.5rem;
+            transition: transform 0.3s;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .logo img {
+            width: 50px;
+            height: 50px;
+        }
+
+        .tagline {
+            font-size: 0.75rem;
+            color: var(--verde-oliva);
+            font-style: italic;
+            margin-top: 0.25rem;
+        }
+
+        nav {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        nav a {
+            color: var(--texto);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--dourado);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--dourado);
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .theme-toggle {
+            background: var(--card);
+            border: 2px solid var(--borda-suave);
+            color: var(--texto);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .theme-toggle:hover {
+            background: var(--dourado);
+            color: var(--verde-floresta);
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8rem 2rem 2rem;
+            text-align: center;
+            z-index: 1;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 4rem;
+            font-weight: 800;
+            color: var(--dourado);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            letter-spacing: -2px;
+        }
+
+        .hero .subtitle {
+            font-size: 1.5rem;
+            color: var(--verde-floresta);
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--texto);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .hero .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--dourado) 0%, var(--mel) 100%);
+            color: var(--verde-floresta);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(232, 168, 56, 0.3);
+            border: none;
+            cursor: pointer;
+        }
+
+        .hero .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(232, 168, 56, 0.4);
+        }
+
+        /* Animação */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Seção de Categorias */
+        .categories {
+            position: relative;
+            z-index: 1;
+            padding: 6rem 2rem;
+            background: linear-gradient(180deg, transparent 0%, rgba(26, 26, 26, 0.5) 100%);
+        }
+
+        .categories h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--dourado);
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .categories-subtitle {
+            text-align: center;
+            color: var(--verde-oliva);
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .category-card {
+            background: var(--card);
+            border: 2px solid var(--borda-suave);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(232, 168, 56, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .category-card:hover::before {
+            left: 100%;
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--dourado);
+            box-shadow: 0 15px 40px rgba(232, 168, 56, 0.2);
+        }
+
+        .category-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .category-card h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dourado);
+            margin-bottom: 1rem;
+        }
+
+        .category-card p {
+            color: var(--texto);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .category-card a {
+            display: inline-block;
+            color: var(--mel);
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s;
+            border-bottom: 2px solid transparent;
+        }
+
+        .category-card a:hover {
+            border-bottom-color: var(--mel);
+            padding-bottom: 2px;
+        }
+
+        /* Seção de Recursos */
+        .resources {
+            position: relative;
+            z-index: 1;
+            padding: 6rem 2rem;
+            background: linear-gradient(180deg, rgba(26, 26, 26, 0.5) 0%, transparent 100%);
+        }
+
+        .resources h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--dourado);
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .resource-item {
+            background: var(--card);
+            border-left: 5px solid var(--dourado);
+            padding: 2rem;
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+
+        .resource-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 30px rgba(232, 168, 56, 0.2);
+        }
+
+        .resource-item h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--mel);
+            margin-bottom: 0.5rem;
+        }
+
+        .resource-item p {
+            color: var(--texto);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Seção de Chamada */
+        .cta-section {
+            position: relative;
+            z-index: 1;
+            padding: 6rem 2rem;
+            text-align: center;
+            background: radial-gradient(circle at 50% 50%, rgba(232, 168, 56, 0.1) 0%, transparent 100%);
+        }
+
+        .cta-section h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--dourado);
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            color: var(--texto);
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            line-height: 1.8;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary, .btn-secondary {
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--dourado) 0%, var(--mel) 100%);
+            color: var(--verde-floresta);
+            box-shadow: 0 10px 30px rgba(232, 168, 56, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(232, 168, 56, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--dourado);
+            border: 2px solid var(--dourado);
+        }
+
+        .btn-secondary:hover {
+            background: var(--dourado);
+            color: var(--verde-floresta);
+        }
+
+        /* Footer */
+        footer {
+            position: relative;
+            z-index: 1;
+            background: rgba(26, 26, 26, 0.95);
+            padding: 3rem 2rem;
+            text-align: center;
+            border-top: 2px solid var(--borda-suave);
+        }
+
+        footer p {
+            color: var(--texto);
+            margin-bottom: 1rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--dourado);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--mel);
+        }
+
+        .footer-social {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-social a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: var(--card);
+            border: 2px solid var(--borda-suave);
+            border-radius: 50%;
+            color: var(--dourado);
+            transition: all 0.3s;
+        }
+
+        .footer-social a:hover {
+            background: var(--dourado);
+            color: var(--verde-floresta);
+            transform: translateY(-5px);
+        }
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav {
+                flex-direction: column;
+                gap: 1rem;
+                width: 100%;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1.2rem;
+            }
+
+            .categories h2, .resources h2, .cta-section h2 {
+                font-size: 2rem;
+            }
+
+            .categories-grid, .resources-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn-primary, .btn-secondary {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+
+        /* Modo Claro */
+        [data-theme="light"] header {
+            background: rgba(255, 251, 233, 0.95);
+        }
+
+        [data-theme="light"] .logo {
+            color: var(--dourado);
+        }
+
+        [data-theme="light"] nav a {
+            color: var(--verde-floresta);
+        }
+
+        [data-theme="light"] .category-card,
+        [data-theme="light"] .resource-item {
+            background: #fff;
+            border-color: rgba(232, 168, 56, 0.3);
+        }
+
+        [data-theme="light"] footer {
+            background: rgba(255, 251, 233, 0.95);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <a href="#" class="logo">
+            🌻 Roda da Cura
+            <div class="tagline">Um abraço em meio à dor</div>
+        </a>
+        <nav>
+            <a href="#categorias">Categorias</a>
+            <a href="#recursos">Recursos</a>
+            <a href="#contato">Contato</a>
+            <button class="theme-toggle" onclick="toggleTheme()">🌙 Modo Escuro</button>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Roda da Cura</h1>
+            <p class="subtitle">Transformando Dor em Força</p>
+            <p>Um abraço digital para quem enfrenta as batalhas mais difíceis da vida. Encontre apoio, recursos e comunidade em um único lugar.</p>
+            <button class="cta-button" onclick="scrollToApp()">Acessar o Aplicativo</button>
+        </div>
+    </section>
+
+    <!-- Categorias -->
+    <section class="categories" id="categorias">
+        <h2>Áreas de Apoio</h2>
+        <p class="categories-subtitle">Escolha a categoria que você precisa e encontre recursos especializados</p>
+        <div class="categories-grid">
+            <div class="category-card">
+                <div class="category-icon">🎗️</div>
+                <h3>Câncer</h3>
+                <p>Apoio emocional, informações sobre tratamento e conexão com instituições especializadas.</p>
+                <a href="#app">Explorar →</a>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">💧</div>
+                <h3>Diabetes</h3>
+                <p>Recursos para controle, educação nutricional e apoio psicológico para diabéticos.</p>
+                <a href="#app">Explorar →</a>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">🚭</div>
+                <h3>Parar de Fumar</h3>
+                <p>Programas de cessação, apoio comportamental e comunidades de ex-fumantes.</p>
+                <a href="#app">Explorar →</a>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">🧠</div>
+                <h3>Saúde Mental</h3>
+                <p>Apoio para depressão, ansiedade, estresse e pensamentos suicidas. Você não está sozinho.</p>
+                <a href="#app">Explorar →</a>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">💔</div>
+                <h3>Luto e Perda</h3>
+                <p>Acolhimento para quem enfrenta a perda de entes queridos e o processo de luto.</p>
+                <a href="#app">Explorar →</a>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">🤝</div>
+                <h3>Dependência Química</h3>
+                <p>Apoio para recuperação, grupos de mútua ajuda e tratamento especializado.</p>
+                <a href="#app">Explorar →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recursos -->
+    <section class="resources" id="recursos">
+        <h2>Como Funciona</h2>
+        <div class="resources-grid">
+            <div class="resource-item">
+                <h3>🔍 Busca Rápida</h3>
+                <p>Encontre ONGs, hospitais, grupos de apoio e telefones de emergência em segundos, filtrados por categoria e localidade.</p>
+            </div>
+
+            <div class="resource-item">
+                <h3>💬 Acolhimento</h3>
+                <p>Além de recursos práticos, conecte-se à comunidade Roda da Cura para escuta ativa e apoio emocional.</p>
+            </div>
+
+            <div class="resource-item">
+                <h3>🌍 Cobertura Nacional</h3>
+                <p>Recursos de apoio em todo o Brasil, desde grandes centros até cidades pequenas. Você não está sozinho.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="contato">
+        <h2>Comece Agora</h2>
+        <p>Acesse o aplicativo Roda da Cura e encontre o apoio que você merece. Totalmente gratuito e confidencial.</p>
+        <div class="cta-buttons">
+            <button class="btn-primary" onclick="scrollToApp()">Acessar o App</button>
+            <a href="mailto:contato@rodatacura.org" class="btn-secondary">Fale Conosco</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="app">
+        <p style="font-size: 1.2rem; color: var(--dourado); font-weight: 700; margin-bottom: 2rem;">
+            🌻 Aplicativo Roda da Cura
+        </p>
+        <p>O aplicativo está sendo desenvolvido com tecnologia no-code (Glide) para garantir escalabilidade e baixo custo.</p>
+        <p style="margin-top: 1rem; color: var(--verde-oliva); font-style: italic;">
+            Enquanto isso, você pode explorar os recursos disponíveis neste site ou entrar em contato conosco.
+        </p>
+        <div class="footer-links">
+            <a href="#categorias">Categorias</a>
+            <a href="#recursos">Como Funciona</a>
+            <a href="mailto:contato@rodatacura.org">Contato</a>
+            <a href="#privacidade">Privacidade</a>
+        </div>
+        <div class="footer-social">
+            <a href="https://wa.me/5511999999999" target="_blank" title="WhatsApp">
+                <i class="fab fa-whatsapp"></i>
+            </a>
+            <a href="https://instagram.com" target="_blank" title="Instagram">
+                <i class="fab fa-instagram"></i>
+            </a>
+            <a href="https://facebook.com" target="_blank" title="Facebook">
+                <i class="fab fa-facebook"></i>
+            </a>
+        </div>
+        <p style="margin-top: 2rem; font-size: 0.9rem; color: var(--verde-oliva);">
+            © 2025 Roda da Cura. Todos os direitos reservados.<br>
+            <strong>Você importa. Sua história importa.</strong>
+        </p>
+    </footer>
+
+    <script>
+        // Toggle tema claro/escuro
+        function toggleTheme() {
+            const html = document.documentElement;
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            html.setAttribute('data-theme', newTheme);
+            
+            const button = document.querySelector('.theme-toggle');
+            button.textContent = newTheme === 'light' ? '☀️ Modo Claro' : '🌙 Modo Escuro';
+            
+            localStorage.setItem('theme', newTheme);
+        }
+
+        // Carregar tema salvo
+        window.addEventListener('load', () => {
+            const savedTheme = localStorage.getItem('theme') || 'dark';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            const button = document.querySelector('.theme-toggle');
+            button.textContent = savedTheme === 'light' ? '☀️ Modo Claro' : '🌙 Modo Escuro';
+        });
+
+        // Scroll suave
+        function scrollToApp() {
+            document.getElementById('app').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Smooth scroll para links de navegação
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
